@@ -1,0 +1,63 @@
+#include<iostream>
+#include<string>
+using namespace std;
+int main (){
+	string events [3] = {
+	"BRC Week",
+	"Sakura Week",
+	"Sports Day",
+	};
+	
+string userEvents[100];
+string userTimes[100];
+int count=0;
+int choice;
+int eventChoice;
+string time;
+	
+do{
+	cout<<"\n====CAMPUS REMINDER SYSTEM====\n";
+	cout<<"1. Add Reminder\n";
+	cout<<"2. Exit\n";
+	cout<<"Enter choice :";
+	cin>>choice;
+
+if(choice==1){
+	cout<<"\n====AVAILABLE EVENTS====\n";
+	
+    for(int i=0;i<3;i++) {
+	cout<<i+1<<"."<<events[i]<<endl;
+}
+    cout<<"\nChoose event number: ";
+    cin>>eventChoice;
+if(eventChoice>=1 && eventChoice<=3)
+{
+    cout<<"Enter reminder time (HH:MM): ";
+	cin>>time;
+  	
+    userEvents[count]=events[eventChoice-1];
+    userTimes[count]=time;
+  	
+	count++;
+  	
+    cout<<"\nReminder Successfully added!\n";
+  	cout<<"Event:"<<userEvents[count-1]<<endl;
+  	cout<<"Time:"<<userTimes[count-1]<<endl;
+}
+else{
+	cout<<"\nInvalid event number!\n";
+}
+
+ } else if (choice==2)
+{
+	cout<<"\nThank you for using the system!";
+}
+else {
+	cout<<"\nInvalid choice!\n";
+}
+}while(choice!=2);
+
+return 0;
+
+}
+

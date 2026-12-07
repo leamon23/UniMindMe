@@ -1,0 +1,183 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+void viewEvents(string events[], int totalEvents)
+{
+	int eventChoice;
+	
+    cout << "\n===== AVAILABLE EVENTS =====\n";
+
+    for(int i = 0; i < totalEvents; i++)
+    {
+        cout << i + 1 << ". " << events[i] << endl;
+    }
+    
+    cout << "\nChoose an event to view details: ";
+    cin >> eventChoice;
+    
+    if(eventChoice == 1)
+    {
+        cout << "\n===== EVENT DETAILS =====\n";
+        cout << "Event Name: BRC Week" << endl;
+        cout << "Date: 15 Dec 2026" << endl;
+        cout << "Venue: BRC Hall" << endl;
+        cout << "Description: Annual BRC student activities and exhibitions." << endl;
+    }
+    else if(eventChoice == 2)
+    {
+        cout << "\n===== EVENT DETAILS =====\n";
+        cout << "Event Name: Sakura Week" << endl;
+        cout << "Date: 20 Dec 2026" << endl;
+        cout << "Venue: Dataran Sakura" << endl;
+        cout << "Description: Annual Sakura student activities." << endl;
+    }
+    else if(eventChoice == 3)
+    {
+        cout << "\n===== EVENT DETAILS =====\n";
+        cout << "Event Name: Sports Day" << endl;
+        cout << "Date: 25 Dec 2026" << endl;
+        cout << "Venue: UNIMAS Stadium" << endl;
+        cout << "Description: Annual sports competition among students." << endl;
+    }
+    else
+    {
+        cout << "\nInvalid event choice!" << endl;
+    }
+}
+
+void searchEvent(string events[], int totalEvents)
+{
+    string keyword;
+    bool found = false;
+
+    cin.ignore();
+
+    cout << "\nEnter event name to search: ";
+    getline(cin, keyword);
+
+    cout << "\n===== SEARCH RESULT =====\n";
+
+    for(int i = 0; i < totalEvents; i++)
+    {
+       if((keyword == "BRC" || keyword == "brc" || keyword == "BRC Week" || keyword == "brc week") && events[i] == "BRC Week")
+        {
+            cout << "Event Found: " << events[i] << endl;
+            found = true;
+            
+            char choice;
+
+    		cout << "\nWould you like to view event details? (Y/N): ";
+    		cin >> choice;
+
+    		if(choice == 'Y' || choice == 'y')
+    		{
+        		viewEvents(events, totalEvents);
+    		}  
+			
+			else if(choice == 'N' || choice == 'n')
+			{
+			}
+			else
+			{
+    			cout << "\nInvalid input!" << endl;
+			} 
+        }
+        
+        else if((keyword == "Sakura" || keyword == "sakura" || keyword == "Sakura Week" || keyword == "sakura week") && events[i] == "Sakura Week")
+        {
+            cout << "Event Found: " << events[i] << endl;
+            found = true;
+            
+            char choice;
+
+    		cout << "\nWould you like to view event details? (Y/N): ";
+    		cin >> choice;
+
+    		if(choice == 'Y' || choice == 'y')
+    		{
+        		viewEvents(events, totalEvents);
+    		}  
+			
+			else if(choice == 'N' || choice == 'n')
+			{
+			}
+			else
+			{
+    			cout << "\nInvalid input!" << endl;
+			} 
+        }
+        
+        else if((keyword == "Sports" || keyword == "sports" || keyword == "Sports Day" || keyword == "sports day") && events[i] == "Sports Day")
+        {
+            cout << "Event Found: " << events[i] << endl;
+            found = true;
+            
+            char choice;
+
+    		cout << "\nWould you like to view event details? (Y/N): ";
+    		cin >> choice;
+
+    		if(choice == 'Y' || choice == 'y')
+    		{
+        		viewEvents(events, totalEvents);
+    		}  
+			
+			else if(choice == 'N' || choice == 'n')
+			{
+			}
+			else
+			{
+    			cout << "\nInvalid input!" << endl;
+			} 
+        }
+    }
+
+    if(!found)
+    {
+        cout << "Event not found!" << endl;
+    }
+}
+
+int main()
+{
+    string events[3] =
+    {
+        "BRC Week",
+        "Sakura Week",
+        "Sports Day"
+    };
+
+    int choice;
+
+    do
+	{
+   		cout << "\n===== EVENT BROWSING & SEARCH =====\n";
+    	cout << "1. View Events\n";
+    	cout << "2. Search Event\n";
+    	cout << "3. Exit\n";
+    	cout << "Enter choice: ";
+    	cin >> choice;
+
+    	if(choice == 1)
+    	{
+        	viewEvents(events, 3);
+    	}
+   		else if(choice == 2)
+    	{
+        	searchEvent(events, 3);
+    	}
+    	else if(choice == 3)
+    	{
+        	cout << "\nThank you for using the system!\n";
+    	}
+    	else
+    	{
+        	cout << "\nInvalid choice!\n";
+    	}
+
+	} while(choice != 3);
+	
+	
+    return 0;
+}
