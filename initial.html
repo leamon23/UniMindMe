@@ -1,26 +1,3 @@
-The reason your HTML page is only showing a white background with a title is because **copy-pasting raw C++ or HTML code directly out of a PDF document (like `UniMindMe html.pdf`) corrupts special formatting characters**.
-
-Specifically, PDF extraction alters JavaScript template literals (turning backticks `` ` `` into quotes), changes variable names (turning `e.color` into mathematical italic symbols `𝑒. 𝑐𝑜𝑙𝑜𝑟`), and breaks string interpolation (`${}`), causing a **fatal JavaScript syntax error in the browser** that freezes the page before it can render.
-
-Below is the **100% clean, fully functional HTML/CSS/JavaScript code** that directly matches your flowchart (Login, Browse, Search, Schedule, Add Reminder, Manage Reminders, and the Notification simulation).
-
----
-
-### **How to Fix It Right Now (Step-by-Step)**
-
-1. **Open Notepad** (or VS Code) on your laptop.
-2. **Copy the complete code block below** and paste it into Notepad.
-3. Click **File \\(\rightarrow\\) Save As...**:
-   * **File name:** `index.html`
-   * **Save as type:** `All Files (*.*)`
-   * **Encoding:** `UTF-8`
-4. Double-click the saved `index.html` file to open it in Chrome, Edge, or Firefox.
-
----
-
-### **Clean `index.html` Source Code**
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -444,4 +421,3 @@ function toast(m) {
 </script>
 </body>
 </html>
-```
