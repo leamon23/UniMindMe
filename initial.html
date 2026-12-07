@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UniMindMe – UNIMAS Event Reminder</title>
+<style>
+:root{--purple:#5b2a86;--purple2:#7b45b0;--navy:#14224f;--bg:#f4f2f9;--card:#fff;--text:#1d1b2e;--muted:#6b6880;--accent:#f2b705;--ok:#1f9d6b;--bad:#d64545;--line:#e4e0ef}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font-weight:600;transition:.15s}
+button:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-ghost{background:#efeaf8;color:var(--purple)}
+.btn-danger{background:#fdeaea;color:var(--bad)}
+input,select{font:inherit;width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none}
+input:focus,select:focus{border-color:var(--purple2);box-shadow:0 0 0 3px #7b45b026}
+label{display:block;font-size:.82rem;font-weight:600;color:var(--muted);margin:12px 0 5px}
+.hidden{display:none!important}
+/* auth */
+#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(150deg,var(--navy),var(--purple) 70%)}
+.auth-card{background:#fff;border-radius:20px;padding:30px 26px;width:100%;max-width:400px;box-shadow:0 20px 50px #0004}
+.logo{text-align:center;margin-bottom:18px}
+.logo h1{color:var(--purple);font-size:1.9rem}.logo h1 span{color:var(--accent)}
+.logo p{color:var(--muted);font-size:.85rem}
+.toggle{display:flex;background:#efeaf8;border-radius:12px;padding:4px;margin-bottom:6px}
+.toggle button{flex:1;background:transparent;color:var(--purple)}
+.toggle button.on{background:var(--purple);color:#fff}
+.msg{font-size:.85rem;margin-top:10px;min-height:1.2em;text-align:center}
+.hint{font-size:.78rem;color:var(--muted);text-align:center;margin-top:12px}
+/* app */
+header{background:var(--navy);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+header b{font-size:1.15rem}header b span{color:var(--accent)}
+header button{background:#ffffff1f;color:#fff;padding:7px 12px;font-size:.85rem}
+main{max-width:900px;margin:0 auto;padding:16px}
+.banner{background:linear-gradient(135deg,var(--purple),var(--navy));color:#fff;border-radius:18px;padding:22px;margin-bottom:14px;border-bottom:4px solid var(--accent)}
+.banner h2{font-size:1.35rem}.banner p{opacity:.85;font-size:.9rem;margin-top:4px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.tabs button{background:#fff;color:var(--navy);white-space:nowrap;border:1.5px solid var(--line)}
+.tabs button.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+.panel{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 2px 10px #14224f12;margin-bottom:14px}
+.panel h3{color:var(--navy);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ev{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ev .top{padding:14px;color:#fff;font-size:1.8rem}
+.ev .body{padding:14px;flex:1;display:flex;flex-direction:column;gap:4px}
+.ev h4{color:var(--navy)}.ev small{color:var(--muted)}
+.tag{display:inline-block;background:#efeaf8;color:var(--purple);font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:20px;width:fit-content}
+.ev button{margin-top:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:13px;border:1px solid var(--line);border-left:5px solid var(--purple2);border-radius:12px;margin-bottom:10px}
+.item.unread{border-left-color:var(--accent);background:#fffbea}
+.item h4{color:var(--navy)}.item small{color:var(--muted);display:block}
+.time{background:var(--navy);color:#fff;border-radius:8px;padding:5px 11px;font-weight:700;font-variant-numeric:tabular-nums}
+.badge{background:var(--accent);color:#3a2d00;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:20px;margin-left:6px}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.actions input{width:110px;padding:8px}
+.empty{text-align:center;color:var(--muted);padding:26px}
+.clock{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.clock>div{flex:1;min-width:140px}
+.clock label{margin-top:0}
+/* notification */
+#alertBar{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(94%,520px);background:linear-gradient(135deg,#ffcf33,#f2b705);color:#2b2100;border-radius:16px;padding:16px;z-index:50;box-shadow:0 12px 35px #0005;animation:drop .35s}
+@keyframes drop{from{transform:translate(-50%,-40px);opacity:0}}
+#alertBar strong{display:block;font-size:.95rem;margin-bottom:4px}
+#alertBar .row{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+#alertBar .row span{font-weight:600;flex:1}
+.overlay{position:fixed;inset:0;background:#0a1030b0;display:flex;align-items:center;justify-content:center;padding:18px;z-index:60}
+.modal{background:#fff;border-radius:18px;max-width:420px;width:100%;overflow:hidden;animation:drop .3s}
+.modal .mh{background:linear-gradient(135deg,var(--purple),var(--navy));color:#fff;padding:18px}
+.modal .mb{padding:18px}.modal dl{display:grid;grid-template-columns:100px 1fr;gap:9px;margin-bottom:16px}
+.modal dt{color:var(--muted);font-weight:600;font-size:.85rem}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:30px;font-size:.88rem;z-index:70}
+</style>
+</head>
+<body>
+
+<!-- 1. AUTH -->
+<section id="auth">
+  <div class="auth-card">
+    <div class="logo"><h1>Uni<span>Mind</span>Me</h1><p>Campus Event &amp; Activity Reminder · UNIMAS</p></div>
+    <div class="toggle">
+      <button id="tLogin" class="on" onclick="setMode('login')">Login</button>
+      <button id="tSign" onclick="setMode('signup')">Sign Up</button>
+    </div>
+    <div id="nameWrap" class="hidden"><label>Full Name</label><input id="aName" placeholder="e.g. Aisyah Binti Ahmad"></div>
+    <label>Matric No. / Email</label><input id="aUser" placeholder="e.g. 91234">
+    <label>Password</label><input id="aPass" type="password" placeholder="••••••">
+    <button class="btn" style="width:100%;margin-top:18px" id="aBtn" onclick="submitAuth()">Login</button>
+    <div class="msg" id="aMsg"></div>
+    <p class="hint">Demo account: <b>student</b> / <b>1234</b></p>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <header><b>Uni<span>Mind</span>Me</b><button onclick="logout()">Logout</button></header>
+  <main>
+    <div class="banner"><h2 id="welcome"></h2><p>Stay on top of every UNIMAS event — never miss an activity again.</p></div>
+    <nav class="tabs" id="tabs"></nav>
+
+    <div class="panel">
+      <h3>🕒 Live Notification Engine (Simulation)</h3>
+      <div class="clock">
+        <div><label>Current System Time (HH:MM)</label><input type="time" id="sysTime" value="08:00"></div>
+        <button class="btn" onclick="checkTime()">Set &amp; Check Time</button>
+      </div>
+    </div>
+
+    <div id="view"></div>
+  </main>
+</div>
+
+<!-- Notification elements -->
+<div id="alertBar" class="hidden"></div>
+<div id="modalRoot"></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+/* ---------- Data (in-memory) ---------- */
+const users = { student: { name: "Demo Student", pass: "1234" } };
+let me = null, tab = "browse", editId = null, search = "", nextId = 1, pendingAlert = null;
+
+const events = [
+  {id:1,name:"BRC Week",icon:"🎓",color:"#5b2a86",venue:"Dewan Canselor, UNIMAS",date:"12 Jan 2027",organizer:"Bureau of Resident College (BRC)",faculty:"Residential College Council",desc:"A week of residential college activities, games and community bonding."},
+  {id:2,name:"Sakura Week",icon:"🌸",color:"#c0568a",venue:"Plaza Chancellor, UNIMAS",date:"20 Feb 2027",organizer:"Japanese Culture Club",faculty:"Faculty of Language & Communication",desc:"Celebrate Japanese culture with food stalls, cosplay and performances."},
+  {id:3,name:"Sports Day",icon:"🏅",color:"#14224f",venue:"UNIMAS Stadium",date:"5 Mar 2027",organizer:"Sports Centre UNIMAS",faculty:"Centre for Sports & Recreation",desc:"Inter-faculty athletics, football and relay competitions."},
+  {id:4,name:"Programming Workshop",icon:"💻",color:"#3b5bdb",venue:"Lab 3, Faculty of Computer Science & IT",date:"18 Mar 2027",organizer:"FCSIT Computing Society",faculty:"Faculty of Computer Science & IT",desc:"Hands-on workshop on web and Python programming for beginners."},
+  {id:5,name:"Career Fair",icon:"💼",color:"#7b45b0",venue:"Dewan Serbaguna",date:"2 Apr 2027",organizer:"UNIMAS Career Centre",faculty:"Student Affairs Division",desc:"Meet employers and explore internships and graduate jobs."},
+  {id:6,name:"Cultural Night",icon:"🎭",color:"#d98c00",venue:"Auditorium, UNIMAS",date:"15 Apr 2027",organizer:"Cultural & Arts Club",faculty:"Faculty of Applied & Creative Arts",desc:"An evening of Sarawak traditional dance, music and theatre."}
+];
+let reminders = [
+  {id:nextId++,eventId:4,time:"09:30",status:"pending"},
+  {id:nextId++,eventId:3,time:"14:00",status:"pending"}
+];
+const ev = id => events.find(e=>e.id===id);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- Auth ---------- */
+let mode = "login";
+function setMode(m){
+  mode = m;
+  tLogin.classList.toggle("on",m==="login"); tSign.classList.toggle("on",m==="signup");
+  nameWrap.classList.toggle("hidden",m==="login");
+  aBtn.textContent = m==="login" ? "Login" : "Create Account";
+  aMsg.textContent = "";
+}
+function submitAuth(){
+  const u = aUser.value.trim(), p = aPass.value, n = aName.value.trim();
+  const say = (t,ok)=>{aMsg.textContent=t;aMsg.style.color=ok?"var(--ok)":"var(--bad)"};
+  if(!u||!p) return say("Please fill in all fields.");
+  if(mode==="signup"){
+    if(!n) return say("Please enter your full name.");
+    if(users[u]) return say("That ID already exists.");
+    users[u] = {name:n,pass:p}; setMode("login"); aUser.value=u; aPass.value="";
+    return say("Account created! Please login.",true);
+  }
+  if(!users[u] || users[u].pass!==p) return say("Invalid ID or password.");
+  me = users[u]; auth.classList.add("hidden"); app.classList.remove("hidden");
+  welcome.textContent = "Selamat datang, " + me.name + "! 👋";
+  go("browse");
+}
+function logout(){
+  me=null; app.classList.add("hidden"); auth.classList.remove("hidden");
+  aPass.value=""; aMsg.textContent=""; alertBar.classList.add("hidden");
+}
+
+/* ---------- Navigation ---------- */
+const tabList = [["browse","📚 Browse Events"],["search","🔍 Search Events"],["schedule","📅 My Schedule"],["add","➕ Add Reminder"],["manage","⚙️ Manage Reminders"]];
+function go(t){
+  tab = t; editId = null;
+  tabs.innerHTML = tabList.map(([k,l])=>`<button class="${k===t?"on":""}" onclick="go('${k}')">${l}</button>`).join("");
+  render();
+}
+function render(){
+  const v = {browse:vBrowse,search:vSearch,schedule:vSchedule,add:vAdd,manage:vManage}[tab];
+  view.innerHTML = v();
+  if(tab==="search"){ const i=document.getElementById("q"); i.focus(); i.setSelectionRange(search.length,search.length); }
+}
+
+/* ---------- Event cards ---------- */
+function cards(list){
+  if(!list.length) return `<div class="empty">No events match your search.</div>`;
+  return `<div class="grid">${list.map(e=>`
+    <div class="ev"><div class="top" style="background:${e.color}">${e.icon}</div>
+    <div class="body"><span class="tag">${esc(e.date)}</span><h4>${esc(e.name)}</h4>
+    <small>📍 ${esc(e.venue)}</small><small>${esc(e.desc)}</small>
+    <button class="btn" onclick="quickAdd(${e.id})">+ Set Reminder</button></div></div>`).join("")}</div>`;
+}
+function vBrowse(){ return `<div class="panel"><h3>Browse Campus Events</h3>${cards(events)}</div>`; }
+function vSearch(){
+  const k = search.toLowerCase();
+  const list = events.filter(e=>[e.name,e.venue,e.organizer,e.faculty,e.desc].join(" ").toLowerCase().includes(k));
+  return `<div class="panel"><h3>Search Events</h3>
+    <input id="q" value="${esc(search)}" placeholder="Type a keyword, e.g. sakura, sports, FCSIT…" oninput="search=this.value;render()">
+    <div style="margin-top:14px">${cards(list)}</div></div>`;
+}
+function quickAdd(id){ go("add"); document.getElementById("evSel").value=id; }
+
+/* ---------- Schedule ---------- */
+const sorted = () => [...reminders].sort((a,b)=>a.time.localeCompare(b.time));
+function vSchedule(){
+  const l = sorted();
+  return `<div class="panel"><h3>My Schedule</h3>${l.length?l.map(r=>{const e=ev(r.eventId);return `
+    <div class="item ${r.status==="unread"?"unread":""}">
+      <div><h4>${e.icon} ${esc(e.name)}${r.status==="unread"?'<span class="badge">UNREAD</span>':""}</h4>
+      <small>📍 ${esc(e.venue)}</small></div>
+      <span class="time">⏰ ${r.time}</span></div>`}).join(""):`<div class="empty">No reminders yet. Add one from "Add Reminder".</div>`}</div>`;
+}
+
+/* ---------- Add ---------- */
+function vAdd(){
+  return `<div class="panel"><h3>Add Event Reminder</h3>
+    <label>Select Campus Event</label>
+    <select id="evSel">${events.map(e=>`<option value="${e.id}">${e.icon} ${esc(e.name)} – ${esc(e.date)}</option>`).join("")}</select>
+    <label>Reminder Time (HH:MM)</label><input type="time" id="rTime" value="08:00">
+    <button class="btn" style="margin-top:16px" onclick="saveReminder()">💾 Save Reminder</button></div>`;
+}
+function saveReminder(){
+  const t = document.getElementById("rTime").value, id = +document.getElementById("evSel").value;
+  if(!t) return toast("Please choose a time.");
+  reminders.push({id:nextId++,eventId:id,time:t,status:"pending"});
+  toast("Reminder saved to My Schedule ✔"); go("schedule");
+}
+
+/* ---------- Manage ---------- */
+function vManage(){
+  const l = sorted();
+  return `<div class="panel"><h3>Manage Reminders</h3>${l.length?l.map(r=>{const e=ev(r.eventId);
+    const editing = editId===r.id;
+    return `<div class="item"><div><h4>${e.icon} ${esc(e.name)}</h4><small>📍 ${esc(e.venue)}</small></div>
+    <div class="actions">${editing
+      ? `<input type="time" id="editT" value="${r.time}"><button class="btn" onclick="saveEdit(${r.id})">Save</button><button class="btn-ghost" onclick="editId=null;render()">Cancel</button>`
+      : `<span class="time">${r.time}</span><button class="btn-ghost" onclick="editId=${r.id};render()">Edit Time</button><button class="btn-danger" onclick="del(${r.id})">Delete Reminder</button>`}
+    </div></div>`}).join(""):`<div class="empty">No active reminders.</div>`}</div>`;
+}
+function saveEdit(id){
+  const t = document.getElementById("editT").value; if(!t) return toast("Enter a valid time.");
+  const r = reminders.find(x=>x.id===id); r.time=t; r.status="pending"; editId=null; toast("Reminder time updated ✔"); render();
+}
+function del(id){ reminders = reminders.filter(r=>r.id!==id); toast("Reminder deleted 🗑"); render(); }
+
+/* ---------- 7. Notification engine ---------- */
+function checkTime(){
+  const t = sysTime.value;
+  if(!t) return toast("Enter a system time first.");
+  const hit = reminders.find(r=>r.time===t && r.status==="pending");
+  if(!hit){ alertBar.classList.add("hidden"); return toast("System time set to "+t+" — no new reminder due."); }
+  pendingAlert = hit;
+  alertBar.innerHTML = `<strong>*** NOTIFICATION ALERT: Reminder time reached! ***</strong>
+    <div>${ev(hit.eventId).icon} ${esc(ev(hit.eventId).name)} · ${hit.time}</div>
+    <div class="row"><span>Open notification? (Yes / No)</span>
+    <button class="btn-navy" onclick="answer(true)">Yes</button>
+    <button style="background:#fff;color:#333" onclick="answer(false)">No</button></div>`;
+  alertBar.classList.remove("hidden");
+}
+function answer(yes){
+  alertBar.classList.add("hidden");
+  if(!pendingAlert) return;
+  if(yes){ pendingAlert.status="read"; showModal(ev(pendingAlert.eventId), pendingAlert.time); }
+  else { pendingAlert.status="unread"; toast("Notification left unread."); }
+  pendingAlert = null; if(me) render();
+}
+function showModal(e,time){
+  modalRoot.innerHTML = `<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="modal">
+    <div class="mh"><div style="font-size:2rem">${e.icon}</div><h3>${esc(e.name)}</h3><small>Reminder time: ${time}</small></div>
+    <div class="mb"><dl><dt>Organizer</dt><dd>${esc(e.organizer)}</dd><dt>Venue</dt><dd>${esc(e.venue)}</dd>
+    <dt>Faculty</dt><dd>${esc(e.faculty)}</dd><dt>Date</dt><dd>${esc(e.date)}</dd></dl>
+    <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">${esc(e.desc)}</p>
+    <button class="btn" style="width:100%" onclick="closeModal()">Close</button></div></div></div>`;
+}
+function closeModal(){ modalRoot.innerHTML=""; }
+
+/* ---------- Toast ---------- */
+let tt;
+function toast(m){ clearTimeout(tt); toast_el.textContent=m; toast_el.classList.remove("hidden"); tt=setTimeout(()=>toast_el.classList.add("hidden"),2200); }
+const toast_el = document.getElementById("toast");
+</script>
+</body>
+</html>
